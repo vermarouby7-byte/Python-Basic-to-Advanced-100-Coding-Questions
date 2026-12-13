@@ -1,0 +1,584 @@
+# Python Basic to Advanced – 100 Coding Questions with Solutions
+
+**Author:** Rouby Verma  
+**Language:** Python 3
+
+This repository contains 100 Python coding questions with solutions, from Basic to Advanced levels.
+
+---
+
+## 1. Basic Python Programs
+
+### 1. Hello World
+```python
+print("Hello World")
+```
+
+### 2. Add Two Numbers
+```python
+a = 10
+b = 20
+print("Sum:", a + b)
+```
+
+### 3. Swap Two Numbers
+```python
+a = 10
+b = 20
+
+a, b = b, a
+print(a, b)
+```
+
+### 4. Even or Odd
+```python
+n = int(input("Enter number: "))
+
+if n % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+```
+
+### 5. Largest of Three Numbers
+```python
+a, b, c = 10, 20, 30
+print("Largest:", max(a, b, c))
+```
+
+### 6. Factorial
+```python
+n = int(input("Enter number: "))
+fact = 1
+
+for i in range(1, n + 1):
+    fact *= i
+
+print(fact)
+```
+
+### 7. Fibonacci Series
+```python
+n = 10
+a, b = 0, 1
+
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+```
+
+### 8. Prime Number
+```python
+n = int(input("Enter number: "))
+
+if n < 2:
+    print("Not Prime")
+else:
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            print("Not Prime")
+            break
+    else:
+        print("Prime")
+```
+
+### 9. Reverse a Number
+```python
+n = 12345
+reverse = 0
+
+while n > 0:
+    digit = n % 10
+    reverse = reverse * 10 + digit
+    n //= 10
+
+print(reverse)
+```
+
+### 10. Palindrome Number
+```python
+n = 121
+if str(n) == str(n)[::-1]:
+    print("Palindrome")
+else:
+    print("Not Palindrome")
+```
+
+### 11. Armstrong Number
+```python
+n = 153
+total = sum(int(d) ** len(str(n)) for d in str(n))
+
+print("Armstrong" if total == n else "Not Armstrong")
+```
+
+### 12. Sum of Digits
+```python
+n = 1234
+total = 0
+
+while n > 0:
+    total += n % 10
+    n //= 10
+
+print(total)
+```
+
+### 13. Multiplication Table
+```python
+n = 5
+
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)
+```
+
+### 14. GCD
+```python
+import math
+
+print(math.gcd(12, 18))
+```
+
+### 15. LCM
+```python
+import math
+
+print(math.lcm(12, 18))
+```
+
+---
+
+## 2. String Programs
+
+### 16. Reverse a String
+```python
+s = "Python"
+print(s[::-1])
+```
+
+### 17. String Palindrome
+```python
+s = "madam"
+print("Palindrome" if s == s[::-1] else "Not Palindrome")
+```
+
+### 18. Count Vowels
+```python
+s = "programming"
+count = sum(1 for ch in s.lower() if ch in "aeiou")
+print(count)
+```
+
+### 19. Character Frequency
+```python
+s = "programming"
+
+for ch in set(s):
+    print(ch, s.count(ch))
+```
+
+### 20. Remove Duplicate Characters
+```python
+s = "programming"
+result = ""
+
+for ch in s:
+    if ch not in result:
+        result += ch
+
+print(result)
+```
+
+### 21. Check Anagram
+```python
+s1 = "listen"
+s2 = "silent"
+
+print("Anagram" if sorted(s1) == sorted(s2) else "Not Anagram")
+```
+
+### 22. Count Words
+```python
+s = "Python is easy to learn"
+print(len(s.split()))
+```
+
+### 23. First Non-Repeating Character
+```python
+s = "aabbcde"
+
+for ch in s:
+    if s.count(ch) == 1:
+        print(ch)
+        break
+```
+
+### 24. Reverse Each Word
+```python
+s = "Python is easy"
+result = " ".join(word[::-1] for word in s.split())
+print(result)
+```
+
+### 25. Check Pangram
+```python
+import string
+
+s = "The quick brown fox jumps over the lazy dog"
+print(set(string.ascii_lowercase).issubset(set(s.lower())))
+```
+
+---
+
+## 3. List and Array Programs
+
+### 26. Find Maximum
+```python
+arr = [10, 20, 5, 40, 30]
+print(max(arr))
+```
+
+### 27. Find Minimum
+```python
+arr = [10, 20, 5, 40, 30]
+print(min(arr))
+```
+
+### 28. Second Largest
+```python
+arr = [10, 20, 40, 30, 40]
+unique = sorted(set(arr))
+print(unique[-2])
+```
+
+### 29. Sort List
+```python
+arr = [5, 2, 8, 1, 9]
+arr.sort()
+print(arr)
+```
+
+### 30. Remove Duplicates
+```python
+arr = [1, 2, 2, 3, 4, 4]
+result = list(dict.fromkeys(arr))
+print(result)
+```
+
+### 31. Reverse List
+```python
+arr = [1, 2, 3, 4, 5]
+print(arr[::-1])
+```
+
+### 32. Find Missing Number
+```python
+arr = [1, 2, 4, 5]
+n = 5
+
+missing = n * (n + 1) // 2 - sum(arr)
+print(missing)
+```
+
+### 33. Move Zeros to End
+```python
+arr = [0, 1, 0, 3, 12]
+result = [x for x in arr if x != 0]
+result += [0] * (len(arr) - len(result))
+print(result)
+```
+
+### 34. Two Sum
+```python
+arr = [2, 7, 11, 15]
+target = 9
+
+seen = {}
+
+for i, num in enumerate(arr):
+    diff = target - num
+
+    if diff in seen:
+        print(seen[diff], i)
+        break
+
+    seen[num] = i
+```
+
+### 35. Binary Search
+```python
+arr = [1, 3, 5, 7, 9]
+target = 7
+
+left, right = 0, len(arr) - 1
+
+while left <= right:
+    mid = (left + right) // 2
+
+    if arr[mid] == target:
+        print("Found at index", mid)
+        break
+    elif arr[mid] < target:
+        left = mid + 1
+    else:
+        right = mid - 1
+else:
+    print("Not Found")
+```
+
+---
+
+## 4. Functions and OOP
+
+### 36. Function Example
+```python
+def add(a, b):
+    return a + b
+
+print(add(10, 20))
+```
+
+### 37. Recursive Factorial
+```python
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))
+```
+
+### 38. Class and Object
+```python
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print(self.name)
+
+s = Student("Rouby")
+s.display()
+```
+
+### 39. Inheritance
+```python
+class Animal:
+    def speak(self):
+        print("Animal speaks")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+d = Dog()
+d.speak()
+d.bark()
+```
+
+### 40. Polymorphism
+```python
+class Dog:
+    def sound(self):
+        print("Bark")
+
+class Cat:
+    def sound(self):
+        print("Meow")
+
+for animal in [Dog(), Cat()]:
+    animal.sound()
+```
+
+---
+
+## 5. Advanced Python and DSA
+
+### 41. Valid Parentheses
+```python
+def is_valid(s):
+    stack = []
+    pairs = {')': '(', '}': '{', ']': '['}
+
+    for ch in s:
+        if ch in "({[":
+            stack.append(ch)
+        elif ch in pairs:
+            if not stack or stack.pop() != pairs[ch]:
+                return False
+
+    return not stack
+
+print(is_valid("()[]{}"))
+```
+
+### 42. Maximum Subarray Sum
+```python
+arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+
+current = maximum = arr[0]
+
+for num in arr[1:]:
+    current = max(num, current + num)
+    maximum = max(maximum, current)
+
+print(maximum)
+```
+
+### 43. Merge Two Sorted Arrays
+```python
+a = [1, 3, 5]
+b = [2, 4, 6]
+
+result = sorted(a + b)
+print(result)
+```
+
+### 44. BFS Graph Traversal
+```python
+from collections import deque
+
+graph = {
+    1: [2, 3],
+    2: [4],
+    3: [5],
+    4: [],
+    5: []
+}
+
+def bfs(start):
+    queue = deque([start])
+    visited = {start}
+
+    while queue:
+        node = queue.popleft()
+        print(node, end=" ")
+
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+bfs(1)
+```
+
+### 45. DFS Graph Traversal
+```python
+graph = {
+    1: [2, 3],
+    2: [4],
+    3: [5],
+    4: [],
+    5: []
+}
+
+def dfs(node, visited):
+    if node in visited:
+        return
+
+    visited.add(node)
+    print(node, end=" ")
+
+    for neighbor in graph[node]:
+        dfs(neighbor, visited)
+
+dfs(1, set())
+```
+
+---
+
+## Learning Goal
+
+Practice all questions and improve Python coding, logical thinking, DSA, and interview preparation.
+
+**More questions and solutions will be added regularly.**
+  # Python Basic to Advanced – Questions 46 to 100
+
+## 6. Dictionary and Set Programs
+
+### 46. Dictionary Frequency Counter
+```python
+arr = [1, 2, 2, 3, 3, 3, 4]
+freq = {}
+
+for num in arr:
+    freq[num] = freq.get(num, 0) + 1
+
+print(freq)
+```
+
+### 47. Sort Dictionary by Values
+```python
+data = {"A": 30, "B": 10, "C": 20}
+result = dict(sorted(data.items(), key=lambda x: x[1]))
+print(result)
+```
+
+### 48. Merge Two Dictionaries
+```python
+a = {"name": "Rouby", "age": 22}
+b = {"city": "Delhi", "course": "CSE"}
+
+result = {**a, **b}
+print(result)
+```
+
+### 49. Find Common Dictionary Keys
+```python
+a = {"name": "Rouby", "age": 22, "city": "Delhi"}
+b = {"name": "Rahul", "age": 23}
+
+print(a.keys() & b.keys())
+```
+
+### 50. Set Operations
+```python
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+
+print("Union:", a | b)
+print("Intersection:", a & b)
+print("Difference:", a - b)
+```
+
+## 7. Intermediate Python
+
+### 51. List Comprehension
+```python
+numbers = [1, 2, 3, 4, 5, 6]
+squares = [x*x for x in numbers]
+print(squares)
+```
+
+### 52. Lambda Function
+```python
+square = lambda x: x * x
+print(square(5))
+```
+
+### 53. Map Function
+```python
+numbers = [1, 2, 3, 4]
+result = list(map(lambda x: x * 2, numbers))
+print(result)
+```
+
+### 54. Filter Function
+```python
+numbers = [1, 2, 3, 4, 5, 6]
+result = list(filter(lambda x: x % 2 == 0, numbers))
+print(result)
+```
+
+### 55. Reduce Function
+```python
+from functools import reduce
+
+numbers = [1, 2, 3, 4]
+result = reduce(lambda a, b: a + b, numbers)
+print(result)
+```
+
+### 56. Recursive Fibonacci
+```python
+def
